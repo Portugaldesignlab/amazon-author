@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Emanuel Maia — Complete Book Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:#0a0a0a;color:#e5e5e5;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block}
+:root{
+  --red:#e50914;
+  --gold:#f5a623;
+  --bg:#0a0a0a;
+  --bg2:#141414;
+  --bg3:#1f1f1f;
+  --border:rgba(255,255,255,.08);
+  --muted:#777;
+  --card-w:172px;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;
+  background:linear-gradient(to bottom,rgba(10,10,10,.98) 0%,transparent 100%);
+  transition:background .3s,border .3s;
+}
+nav.solid{background:rgba(10,10,10,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-logo{font-size:22px;font-weight:900;letter-spacing:-.05em;color:#fff}
+.nav-logo em{color:var(--red);font-style:normal}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{font-size:13px;color:rgba(255,255,255,.5);transition:color .15s}
+.nav-links a:hover{color:#fff}
+.nav-btn{
+  background:var(--red);color:#fff;font-size:12px;font-weight:700;
+  padding:9px 20px;border-radius:3px;transition:opacity .15s;
+  display:flex;align-items:center;gap:7px;white-space:nowrap;
+}
+.nav-btn:hover{opacity:.82}
+
+/* ── HERO ── */
+.hero{position:relative;width:100%;height:100svh;min-height:600px;overflow:hidden;background:#000}
+.hslide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.hslide.on{opacity:1;pointer-events:auto}
+.hbg{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 20%;
+  filter:brightness(.25) saturate(1.2);
+  transform:scale(1);transition:transform 10s ease;
+}
+.hslide.on .hbg{transform:scale(1.06)}
+.hvignette{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to right,rgba(10,10,10,.97) 0%,rgba(10,10,10,.7) 36%,transparent 62%),
+    linear-gradient(to top,rgba(10,10,10,.95) 0%,transparent 42%);
+}
+.hbody{position:absolute;bottom:130px;left:72px;max-width:560px}
+.hchip{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+}
+.hchip::before{content:'';width:24px;height:2px;background:var(--gold)}
+h1.htitle{
+  font-size:clamp(40px,5.5vw,76px);font-weight:900;
+  line-height:.94;letter-spacing:-.03em;color:#fff;
+  margin-bottom:18px;text-shadow:0 2px 40px rgba(0,0,0,.6);
+}
+.hdesc{
+  font-size:16px;font-weight:300;line-height:1.72;
+  color:rgba(255,255,255,.58);max-width:430px;margin-bottom:30px;
+}
+.hctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:700;
+  padding:13px 28px;border-radius:3px;cursor:pointer;transition:all .15s;
+}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#f40612}
+.btn-glass{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(8px)}
+.btn-glass:hover{background:rgba(255,255,255,.24)}
+.hcover{
+  position:absolute;right:100px;bottom:100px;
+  width:clamp(140px,13vw,196px);
+  border-radius:3px;box-shadow:0 24px 80px rgba(0,0,0,.85);
+  transform:perspective(900px) rotateY(-9deg);transition:transform .4s;
+}
+.hcover:hover{transform:perspective(900px) rotateY(0)}
+/* dots */
+.hdots{
+  position:absolute;bottom:60px;left:72px;
+  display:flex;gap:7px;align-items:center;
+}
+.hdot{width:28px;height:3px;border-radius:2px;background:rgba(255,255,255,.22);cursor:pointer;transition:all .3s}
+.hdot.on{background:var(--red);width:46px}
+/* arrows */
+.harr{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.15);
+  color:#fff;font-size:20px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .2s;z-index:20;backdrop-filter:blur(6px);
+}
+.harr:hover{background:rgba(0,0,0,.82);border-color:rgba(255,255,255,.4)}
+.harr-l{left:20px}
+.harr-r{right:20px}
+/* progress */
+.hbar{position:absolute;bottom:0;left:0;right:0;height:2px;background:rgba(255,255,255,.07)}
+.hbar-fill{height:100%;background:var(--red);animation:hprog 7s linear infinite}
+@keyframes hprog{from{width:0}to{width:100%}}
+
+/* ── SHELF ── */
+.shelf{padding:0 0 16px}
+.shelf-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:36px 48px 14px;
+}
+.shelf-title{
+  font-size:19px;font-weight:700;letter-spacing:-.02em;color:#fff;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.shelf-chip{
+  font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:3px 9px;border-radius:2px;flex-shrink:0;
+}
+.shelf-count{font-size:13px;font-weight:400;color:var(--muted)}
+.shelf-more{
+  font-size:12px;font-weight:600;color:var(--red);
+  display:flex;align-items:center;gap:5px;transition:gap .2s;white-space:nowrap;flex-shrink:0;
+}
+.shelf-more:hover{gap:10px}
+/* outer & track */
+.shelf-outer{position:relative;padding:0 48px}
+.shelf-track{
+  display:flex;gap:9px;overflow-x:auto;scroll-behavior:smooth;
+  scrollbar-width:none;padding:4px 0 8px;
+}
+.shelf-track::-webkit-scrollbar{display:none}
+/* arrows */
+.sarr{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(0,0,0,.75);border:1px solid var(--border);
+  color:#fff;font-size:17px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:20;
+  opacity:0;pointer-events:none;
+  transition:all .2s;backdrop-filter:blur(6px);
+}
+.shelf-outer:hover .sarr{opacity:1;pointer-events:auto}
+.sarr:hover{background:rgba(35,35,35,.95);border-color:rgba(255,255,255,.3)}
+.sarr-l{left:4px}
+.sarr-r{right:4px}
+
+/* ── BOOK CARD ── */
+.card{
+  flex:0 0 var(--card-w);
+  position:relative;border-radius:3px;overflow:hidden;cursor:pointer;
+  transition:transform .28s cubic-bezier(.25,.46,.45,.94),z-index 0s .28s;
+}
+.card:hover{
+  transform:scale(1.11) translateY(-7px);
+  z-index:30;transition:transform .28s cubic-bezier(.25,.46,.45,.94),z-index 0s;
+}
+.card-img{
+  aspect-ratio:2/3;position:relative;
+  background:#1a1a1a;overflow:hidden;
+}
+/* shimmer */
+.card-img::before{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:linear-gradient(110deg,#1a1a1a 30%,#252525 50%,#1a1a1a 70%);
+  background-size:200% 100%;
+  animation:shimmer 1.8s ease-in-out infinite;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.card-img img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:1;
+  opacity:0;transition:opacity .45s;
+}
+.card-img img.loaded{opacity:1}
+/* vol badge */
+.cvol{
+  position:absolute;top:8px;left:8px;z-index:3;
+  font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 7px;border-radius:2px;
+}
+/* hover overlay */
+.cover{
+  position:absolute;inset:0;z-index:4;
+  background:linear-gradient(to top,rgba(0,0,0,.97) 0%,rgba(0,0,0,.0) 52%);
+  opacity:0;transition:opacity .24s;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:10px 9px;
+}
+.card:hover .cover{opacity:1}
+.cover-buy{
+  display:block;text-align:center;
+  background:var(--red);color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  padding:9px 6px;border-radius:2px;margin-bottom:6px;
+  transition:background .15s;
+}
+.cover-buy:hover{background:#f40612}
+.cover-name{font-size:11px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:2px}
+.cover-cat{font-size:9px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+
+/* badge colours */
+.b-yo{background:#7c0000;color:#ffc8c8}
+.b-mc{background:#001f5c;color:#b4ccff}
+.b-de{background:#2e1f00;color:#ffd080}
+.b-ar{background:#0a2a00;color:#90f060}
+.b-fa{background:#200040;color:#d8a0ff}
+.b-ga{background:#003240;color:#80dfff}
+.b-fo{background:#330800;color:#ffaa70}
+.b-sp{background:#0a0a30;color:#b0b8ff}
+.b-to{background:#331500;color:#ffc870}
+.b-hi{background:#1a1a00;color:#ffff80}
+
+/* ── DIVIDER ── */
+.rule{height:1px;background:var(--border);margin:4px 48px}
+
+/* ── CTA STRIP ── */
+.cta{
+  margin:44px 48px;
+  background:linear-gradient(120deg,#150000 0%,#280000 60%,#150000 100%);
+  border:1px solid rgba(229,9,20,.18);border-radius:6px;
+  padding:48px 52px;
+  display:flex;align-items:center;justify-content:space-between;gap:32px;
+}
+.cta-t{font-size:clamp(20px,2.5vw,34px);font-weight:800;letter-spacing:-.025em;color:#fff;margin-bottom:8px}
+.cta-s{font-size:14px;font-weight:300;color:rgba(255,255,255,.4)}
+.cta-btns{display:flex;gap:10px;flex-shrink:0}
+
+/* ── FOOTER ── */
+footer{background:#0d0d0d;border-top:1px solid var(--border);padding:56px 48px 40px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid var(--border)}
+.foot-logo{font-size:22px;font-weight:900;letter-spacing:-.04em;margin-bottom:12px}
+.foot-logo em{color:var(--red);font-style:normal}
+.foot-bio{font-size:13px;font-weight:300;color:var(--muted);line-height:1.7;max-width:230px;margin-bottom:18px}
+.foot-amz{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--red);transition:gap .2s}
+.foot-amz:hover{gap:12px}
+.fh{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.fl{list-style:none;display:flex;flex-direction:column;gap:9px}
+.fl a{font-size:12px;font-weight:300;color:rgba(255,255,255,.35);transition:color .15s}
+.fl a:hover{color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.15)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hbody{left:28px;bottom:100px;max-width:90%}
+  .hcover{display:none}
+  .hdots{left:28px;bottom:52px}
+  .shelf-head,.shelf-outer{padding-left:20px;padding-right:20px}
+  .cta{flex-direction:column;margin:28px 20px;padding:28px}
+  footer{padding:40px 20px 28px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
+  :root{--card-w:148px}
+}
+@media(max-width:480px){
+  .foot-grid{grid-template-columns:1fr}
+  :root{--card-w:130px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">Emanuel<em>.</em></div>
+  <ul class="nav-links">
+    <li><a href="#yokai">Yokai</a></li>
+    <li><a href="#meta">Meta-Creation</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#future">Future Design</a></li>
+    <li><a href="#artbooks">ArtBooks</a></li>
+    <li><a href="#culture">Culture</a></li>
+  </ul>
+  <a href="https://www.amazon.com/stores/Emanuel-Maia/author/B0D8C4WB49" target="_blank" class="nav-btn">
+    <svg width="12" height="12" fill="none" viewBox="0 0 12 12"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Amazon Store
+  </a>
+</nav>
+
+<!-- ═══ HERO CAROUSEL ═══ -->
+<section class="hero">
+
+  <div class="hslide on">
+    <img class="hbg" src="https://images-na.ssl-images-amazon.com/images/P/B0DQVCZ32C.01.LZZZZZZZ.jpg" alt="">
+    <div class="hvignette"></div>
+    <div class="hbody">
+      <div class="hchip">Yokai Series · Vol. I</div>
+      <h1 class="htitle">Yokai Visions</h1>
+      <p class="hdesc">130 pages of enchanting illustrations exploring Japan's most mysterious mythical beings — an indispensable visual reference for artists and storytellers.</p>
+      <div class="hctas">
+        <a class="btn btn-red" href="https://www.amazon.com/dp/B0DQVCZ32C" target="_blank">▶ Buy on Amazon</a>
+        <a class="btn btn-glass" href="#yokai">View Yokai Series</a>
+      </div>
+    </div>
+    <img class="hcover" src="https://images-na.ssl-images-amazon.com/images/P/B0DQVCZ32C.01.LZZZZZZZ.jpg" alt="Yokai Visions">
+  </div>
+
+  <div class="hslide">
+    <img class="hbg" src="https://images-na.ssl-images-amazon.com/images/P/B0GHJLF696.01.LZZZZZZZ.jpg" alt="">
+    <div class="hvignette"></div>
+    <div class="hbody">
+      <div class="hchip">Concept ArtBook · Sci-Fi</div>
+      <h1 class="htitle">Supramonk — Space Construction</h1>
+      <p class="hdesc">A cinematic artbook of futuristic engineering, orbital machines, and off-world construction. One full year of original artwork compiled into a visual universe.</p>
+      <div class="hctas">
+        <a class="btn btn-red" href="https://www.amazon.com/dp/B0GHJLF696" target="_blank">▶ Buy on Amazon</a>
+        <a class="btn btn-glass" href="#artbooks">Browse ArtBooks</a>
+      </div>
+    </div>
+    <img class="hcover" src="https://images-na.ssl-images-amazon.com/images/P/B0GHJLF696.01.LZZZZZZZ.jpg" alt="Supramonk Space">
+  </div>
+
+  <div class="hslide">
+    <img class="hbg" src="https://images-na.ssl-images-amazon.com/images/P/B0DVR8CLQD.01.LZZZZZZZ.jpg" alt="">
+    <div class="hvignette"></div>
+    <div class="hbody">
+      <div class="hchip">Meta-Creation Chronicles · Vol. IV</div>
+      <h1 class="htitle">BioDesign</h1>
+      <p class="hdesc">The future of living products and evolutionary aesthetics — where biology, technology, and creativity merge to revolutionize the very foundation of design.</p>
+      <div class="hctas">
+        <a class="btn btn-red" href="https://www.amazon.com/dp/B0DVR8CLQD" target="_blank">▶ Buy on Amazon</a>
+        <a class="btn btn-glass" href="#meta">Meta-Creation Series</a>
+      </div>
+    </div>
+    <img class="hcover" src="https://images-na.ssl-images-amazon.com/images/P/B0DVR8CLQD.01.LZZZZZZZ.jpg" alt="BioDesign">
+  </div>
+
+  <div class="hslide">
+    <img class="hbg" src="https://images-na.ssl-images-amazon.com/images/P/B0DVR9SVQV.01.LZZZZZZZ.jpg" alt="">
+    <div class="hvignette"></div>
+    <div class="hbody">
+      <div class="hchip">Product Design</div>
+      <h1 class="htitle">Design Alchemy</h1>
+      <p class="hdesc">Mastering the art of turning vision into iconic products. A transformational guide for designers who want to build products that shape culture.</p>
+      <div class="hctas">
+        <a class="btn btn-red" href="https://www.amazon.com/dp/B0DVR9SVQV" target="_blank">▶ Buy on Amazon</a>
+        <a class="btn btn-glass" href="#design">Design Books</a>
+      </div>
+    </div>
+    <img class="hcover" src="https://images-na.ssl-images-amazon.com/images/P/B0DVR9SVQV.01.LZZZZZZZ.jpg" alt="Design Alchemy">
+  </div>
+
+  <div class="hslide">
+    <img class="hbg" src="https://images-na.ssl-images-amazon.com/images/P/B0DR5QGKWR.01.LZZZZZZZ.jpg" alt="">
+    <div class="hvignette"></div>
+    <div class="hbody">
+      <div class="hchip">Chinese Mythology · Art Reference</div>
+      <h1 class="htitle">Jiangshi Chronicles</h1>
+      <p class="hdesc">Shadows of the Undead — a visually stunning exploration of Chinese vampires and their mystical world, combining intricate illustrations with compelling folklore.</p>
+      <div class="hctas">
+        <a class="btn btn-red" href="https://www.amazon.com/dp/B0DR5QGKWR" target="_blank">▶ Buy on Amazon</a>
+        <a class="btn btn-glass" href="#artbooks">ArtBooks</a>
+      </div>
+    </div>
+    <img class="hcover" src="https://images-na.ssl-images-amazon.com/images/P/B0DR5QGKWR.01.LZZZZZZZ.jpg" alt="Jiangshi Chronicles">
+  </div>
+
+  <div class="hslide">
+    <img class="hbg" src="https://images-na.ssl-images-amazon.com/images/P/B0G34QTT7L.01.LZZZZZZZ.jpg" alt="">
+    <div class="hvignette"></div>
+    <div class="hbody">
+      <div class="hchip">Industrial Design</div>
+      <h1 class="htitle">Shape Form Function</h1>
+      <p class="hdesc">The art and science of industrial design — designing objects that inspire, perform, and endure. A definitive guide to creating products with purpose and beauty.</p>
+      <div class="hctas">
+        <a class="btn btn-red" href="https://www.amazon.com/dp/B0G34QTT7L" target="_blank">▶ Buy on Amazon</a>
+        <a class="btn btn-glass" href="#design">Design Library</a>
+      </div>
+    </div>
+    <img class="hcover" src="https://images-na.ssl-images-amazon.com/images/P/B0G34QTT7L.01.LZZZZZZZ.jpg" alt="Shape Form Function">
+  </div>
+
+  <button class="harr harr-l" id="haL">&#8592;</button>
+  <button class="harr harr-r" id="haR">&#8594;</button>
+  <div class="hdots" id="hdots">
+    <div class="hdot on"></div><div class="hdot"></div><div class="hdot"></div>
+    <div class="hdot"></div><div class="hdot"></div><div class="hdot"></div>
+  </div>
+  <div class="hbar"><div class="hbar-fill" id="hfill"></div></div>
+</section>
+
+<main>
+
+<!-- ═══ YOKAI SERIES (6) ═══ -->
+<div id="yokai"></div>
+<section class="shelf">
+  <div class="shelf-head">
+    <div class="shelf-title">
+      <span class="shelf-chip b-yo">Yokai Series</span>
+      Japanese Mythology <span class="shelf-count">· 6 Volumes</span>
+    </div>
+    <a href="https://www.amazon.com/dp/B0DQVCZ32C" target="_blank" class="shelf-more">All Volumes →</a>
+  </div>
+  <div class="shelf-outer">
+    <button class="sarr sarr-l" onclick="sr(this,-1)">&#8592;</button>
+    <div class="shelf-track" id="tr-yokai">
+      <div class="card" style="flex:0 0 calc((100% - 45px)/6);min-width:140px">
+        <div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DQVCZ32C.01.LZZZZZZZ.jpg" alt="Yokai Visions"></div>
+        <span class="cvol b-yo">Vol. I</span>
+        <div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DQVCZ32C" target="_blank">Buy on Amazon</a><div class="cover-name">Yokai Visions</div><div class="cover-cat">Yokai Series · I</div></div>
+      </div>
+      <div class="card" style="flex:0 0 calc((100% - 45px)/6);min-width:140px">
+        <div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DQX1R82P.01.LZZZZZZZ.jpg" alt="Yokai Chronicles"></div>
+        <span class="cvol b-yo">Vol. II</span>
+        <div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DQX1R82P" target="_blank">Buy on Amazon</a><div class="cover-name">Yokai Chronicles</div><div class="cover-cat">Yokai Series · II</div></div>
+      </div>
+      <div class="card" style="flex:0 0 calc((100% - 45px)/6);min-width:140px">
+        <div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DQWHWX12.01.LZZZZZZZ.jpg" alt="Yokai Legends"></div>
+        <span class="cvol b-yo">Vol. III</span>
+        <div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DQWHWX12" target="_blank">Buy on Amazon</a><div class="cover-name">Yokai Legends</div><div class="cover-cat">Yokai Series · III</div></div>
+      </div>
+      <div class="card" style="flex:0 0 calc((100% - 45px)/6);min-width:140px">
+        <div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DQYGB8ZV.01.LZZZZZZZ.jpg" alt="Yokai Realms"></div>
+        <span class="cvol b-yo">Vol. IV</span>
+        <div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DQYGB8ZV" target="_blank">Buy on Amazon</a><div class="cover-name">Yokai Realms</div><div class="cover-cat">Yokai Series · IV</div></div>
+      </div>
+      <div class="card" style="flex:0 0 calc((100% - 45px)/6);min-width:140px">
+        <div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DR32CQBG.01.LZZZZZZZ.jpg" alt="Yokai Dimensions"></div>
+        <span class="cvol b-yo">Vol. V</span>
+        <div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DR32CQBG" target="_blank">Buy on Amazon</a><div class="cover-name">Yokai Dimensions</div><div class="cover-cat">Yokai Series · V</div></div>
+      </div>
+      <div class="card" style="flex:0 0 calc((100% - 45px)/6);min-width:140px">
+        <div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DR4F3VCW.01.LZZZZZZZ.jpg" alt="Yokai Echoes"></div>
+        <span class="cvol b-yo">Vol. VI</span>
+        <div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DR4F3VCW" target="_blank">Buy on Amazon</a><div class="cover-name">Yokai Echoes</div><div class="cover-cat">Yokai Series · VI</div></div>
+      </div>
+    </div>
+    <button class="sarr sarr-r" onclick="sr(this,1)">&#8594;</button>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- ═══ META-CREATION CHRONICLES (4) ═══ -->
+<div id="meta"></div>
+<section class="shelf">
+  <div class="shelf-head">
+    <div class="shelf-title">
+      <span class="shelf-chip b-mc">Meta-Creation</span>
+      The Future of Design Beyond Human Imagination <span class="shelf-count">· 4 Books</span>
+    </div>
+    <a href="https://www.amazon.com/stores/Emanuel-Maia/author/B0D8C4WB49" target="_blank" class="shelf-more">All on Amazon →</a>
+  </div>
+  <div class="shelf-outer">
+    <button class="sarr sarr-l" onclick="sr(this,-1)">&#8592;</button>
+    <div class="shelf-track">
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DVQCMBZ3.01.LZZZZZZZ.jpg" alt="Quantum Design"></div><span class="cvol b-mc">Vol. 1</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/s?k=Emanuel+Maia+Quantum+Design+Meta-Creation" target="_blank">Buy on Amazon</a><div class="cover-name">Quantum Design</div><div class="cover-cat">Meta-Creation · 1</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DVR19LBN.01.LZZZZZZZ.jpg" alt="Design X"></div><span class="cvol b-mc">Vol. 2</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/s?k=Emanuel+Maia+Design+X+Meta-Creation" target="_blank">Buy on Amazon</a><div class="cover-name">Design X: Dawn of Meta-Creation</div><div class="cover-cat">Meta-Creation · 2</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DVQD1CDB.01.LZZZZZZZ.jpg" alt="Neural Futures"></div><span class="cvol b-mc">Vol. 3</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DVQD1CDB" target="_blank">Buy on Amazon</a><div class="cover-name">Neural Futures</div><div class="cover-cat">Meta-Creation · 3</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DVR8CLQD.01.LZZZZZZZ.jpg" alt="BioDesign"></div><span class="cvol b-mc">Vol. 4</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DVR8CLQD" target="_blank">Buy on Amazon</a><div class="cover-name">BioDesign: Living Products</div><div class="cover-cat">Meta-Creation · 4</div></div></div>
+    </div>
+    <button class="sarr sarr-r" onclick="sr(this,1)">&#8594;</button>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- ═══ DESIGN & INNOVATION ═══ -->
+<div id="design"></div>
+<section class="shelf">
+  <div class="shelf-head">
+    <div class="shelf-title">Design &amp; Innovation</div>
+    <a href="https://www.amazon.com/stores/Emanuel-Maia/author/B0D8C4WB49" target="_blank" class="shelf-more">All on Amazon →</a>
+  </div>
+  <div class="shelf-outer">
+    <button class="sarr sarr-l" onclick="sr(this,-1)">&#8592;</button>
+    <div class="shelf-track">
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0FY73PHV1.01.LZZZZZZZ.jpg" alt="The Spectrum Design"></div><span class="cvol b-de">Design</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0FY73PHV1" target="_blank">Buy on Amazon</a><div class="cover-name">The Spectrum Design</div><div class="cover-cat">Design Education</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0FY76P8RB.01.LZZZZZZZ.jpg" alt="The Spectrum Design Ed.2"></div><span class="cvol b-de">Ed. 2</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0FY76P8RB" target="_blank">Buy on Amazon</a><div class="cover-name">The Spectrum Design — Ed. 2</div><div class="cover-cat">Design Education</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DVR9SVQV.01.LZZZZZZZ.jpg" alt="Design Alchemy"></div><span class="cvol b-de">Design</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DVR9SVQV" target="_blank">Buy on Amazon</a><div class="cover-name">Design Alchemy</div><div class="cover-cat">Product Design</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0GJ9BJ3FR.01.LZZZZZZZ.jpg" alt="Designing Alignment"></div><span class="cvol b-de">Design</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0GJ9BJ3FR" target="_blank">Buy on Amazon</a><div class="cover-name">Designing Alignment</div><div class="cover-cat">Innovation Leadership</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DTQ48RM1.01.LZZZZZZZ.jpg" alt="Precision in Design"></div><span class="cvol b-de">Design</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DTQ48RM1" target="_blank">Buy on Amazon</a><div class="cover-name">Precision in Design</div><div class="cover-cat">Metrology · Innovation</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0G34QTT7L.01.LZZZZZZZ.jpg" alt="Shape Form Function"></div><span class="cvol b-de">Design</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0G34QTT7L" target="_blank">Buy on Amazon</a><div class="cover-name">Shape Form Function</div><div class="cover-cat">Industrial Design</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0FF3275RK.01.LZZZZZZZ.jpg" alt="The Face"></div><span class="cvol b-de">Design</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0FF3275RK" target="_blank">Buy on Amazon</a><div class="cover-name">The Face</div><div class="cover-cat">Anatomy · Art</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DGWTP6PV.01.LZZZZZZZ.jpg" alt="Unity in Diversity"></div><span class="cvol b-de">Teams</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DGWTP6PV" target="_blank">Buy on Amazon</a><div class="cover-name">Unity in Diversity</div><div class="cover-cat">Leadership · Teams</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DTT6QM6Q.01.LZZZZZZZ.jpg" alt="Design for Products"></div><span class="cvol b-de">Design</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DTT6QM6Q" target="_blank">Buy on Amazon</a><div class="cover-name">Design for Products</div><div class="cover-cat">Kitchen · Sustainability</div></div></div>
+    </div>
+    <button class="sarr sarr-r" onclick="sr(this,1)">&#8594;</button>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- ═══ FUTURE OF PRODUCT DESIGN ═══ -->
+<div id="future"></div>
+<section class="shelf">
+  <div class="shelf-head">
+    <div class="shelf-title">Future of Product Design <span class="shelf-count">· Innovation Series</span></div>
+    <a href="https://www.amazon.com/stores/Emanuel-Maia/author/B0D8C4WB49" target="_blank" class="shelf-more">All on Amazon →</a>
+  </div>
+  <div class="shelf-outer">
+    <button class="sarr sarr-l" onclick="sr(this,-1)">&#8592;</button>
+    <div class="shelf-track">
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DVSBY4W3.01.LZZZZZZZ.jpg" alt="Radical Product Thinking"></div><span class="cvol b-de">Innovation</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DVSBY4W3" target="_blank">Buy on Amazon</a><div class="cover-name">Radical Product Thinking</div><div class="cover-cat">Product Innovation</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DVSQ92FZ.01.LZZZZZZZ.jpg" alt="Metadesign"></div><span class="cvol b-de">Innovation</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DVSQ92FZ" target="_blank">Buy on Amazon</a><div class="cover-name">Metadesign</div><div class="cover-cat">Product Innovation</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DTZ155VH.01.LZZZZZZZ.jpg" alt="Frameworks and Design"></div><span class="cvol b-de">Design</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DTZ155VH" target="_blank">Buy on Amazon</a><div class="cover-name">Frameworks and Design</div><div class="cover-cat">Architecture Patterns</div></div></div>
+    </div>
+    <button class="sarr sarr-r" onclick="sr(this,1)">&#8594;</button>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- ═══ ARTBOOKS & VISUAL FICTION ═══ -->
+<div id="artbooks"></div>
+<section class="shelf">
+  <div class="shelf-head">
+    <div class="shelf-title">ArtBooks &amp; Visual Fiction</div>
+    <a href="https://www.amazon.com/stores/Emanuel-Maia/author/B0D8C4WB49" target="_blank" class="shelf-more">All on Amazon →</a>
+  </div>
+  <div class="shelf-outer">
+    <button class="sarr sarr-l" onclick="sr(this,-1)">&#8592;</button>
+    <div class="shelf-track">
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0D97N11R1.01.LZZZZZZZ.jpg" alt="Techna"></div><span class="cvol b-ar">Sci-Fi</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0D97N11R1" target="_blank">Buy on Amazon</a><div class="cover-name">Techna: City of 3099</div><div class="cover-cat">Futuristic ArtBook</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0D8FHFD7M.01.LZZZZZZZ.jpg" alt="Corp 99"></div><span class="cvol b-ar">Cyberpunk</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0D8FHFD7M" target="_blank">Buy on Amazon</a><div class="cover-name">Corp 99: Nirmata Chronicles</div><div class="cover-cat">Cyber · Fashion</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0GHJLF696.01.LZZZZZZZ.jpg" alt="Supramonk Space"></div><span class="cvol b-ar">Space</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0GHJLF696" target="_blank">Buy on Amazon</a><div class="cover-name">Supramonk — Space</div><div class="cover-cat">Concept Art · Sci-Fi</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0D8GQB86L.01.LZZZZZZZ.jpg" alt="Supramonk 99"></div><span class="cvol b-ar">Urban</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0D8GQB86L" target="_blank">Buy on Amazon</a><div class="cover-name">Supramonk 99: Urban Monk</div><div class="cover-cat">Streetwear · Cyberpunk</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DR5QGKWR.01.LZZZZZZZ.jpg" alt="Jiangshi Chronicles"></div><span class="cvol b-ar">Mythology</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DR5QGKWR" target="_blank">Buy on Amazon</a><div class="cover-name">Jiangshi Chronicles</div><div class="cover-cat">Chinese Mythology</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DR5PKCY2.01.LZZZZZZZ.jpg" alt="Jiangshi Chronicles Ed.2"></div><span class="cvol b-ar">Ed. 2</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DR5PKCY2" target="_blank">Buy on Amazon</a><div class="cover-name">Jiangshi Chronicles — Ed. 2</div><div class="cover-cat">Chinese Mythology</div></div></div>
+    </div>
+    <button class="sarr sarr-r" onclick="sr(this,1)">&#8594;</button>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- ═══ FASHION & TECHWEAR ═══ -->
+<section class="shelf">
+  <div class="shelf-head">
+    <div class="shelf-title">Future Fashion &amp; Techwear</div>
+    <a href="https://www.amazon.com/stores/Emanuel-Maia/author/B0D8C4WB49" target="_blank" class="shelf-more">All on Amazon →</a>
+  </div>
+  <div class="shelf-outer">
+    <button class="sarr sarr-l" onclick="sr(this,-1)">&#8592;</button>
+    <div class="shelf-track">
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DRPBLBLN.01.LZZZZZZZ.jpg" alt="Digital Craftsmanship"></div><span class="cvol b-fa">Techwear</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DRPBLBLN" target="_blank">Buy on Amazon</a><div class="cover-name">Digital Craftsmanship</div><div class="cover-cat">Fashion · Technology</div></div></div>
+    </div>
+    <button class="sarr sarr-r" onclick="sr(this,1)">&#8594;</button>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- ═══ TOY DESIGN ═══ -->
+<section class="shelf">
+  <div class="shelf-head">
+    <div class="shelf-title">Toy Design <span class="shelf-count">· Global Toy Design Series</span></div>
+    <a href="https://www.amazon.com/stores/Emanuel-Maia/author/B0D8C4WB49" target="_blank" class="shelf-more">All on Amazon →</a>
+  </div>
+  <div class="shelf-outer">
+    <button class="sarr sarr-l" onclick="sr(this,-1)">&#8592;</button>
+    <div class="shelf-track">
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0D9MB2XNY.01.LZZZZZZZ.jpg" alt="Toy Design Urban Vinyl"></div><span class="cvol b-to">Toys</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0D9MB2XNY" target="_blank">Buy on Amazon</a><div class="cover-name">Toy Design: Urban Vinyl</div><div class="cover-cat">Designer Toys</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DB1P6RHB.01.LZZZZZZZ.jpg" alt="Toy Design India"></div><span class="cvol b-to">India</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DB1P6RHB" target="_blank">Buy on Amazon</a><div class="cover-name">Toy Design: Future in India</div><div class="cover-cat">Global Toy Design</div></div></div>
+    </div>
+    <button class="sarr sarr-r" onclick="sr(this,1)">&#8594;</button>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- ═══ GAME BOOKS ═══ -->
+<section class="shelf">
+  <div class="shelf-head">
+    <div class="shelf-title">Game Books <span class="shelf-count">· Interactive Adventures</span></div>
+    <a href="https://www.amazon.com/dp/B0DK74XMJ5" target="_blank" class="shelf-more">View on Amazon →</a>
+  </div>
+  <div class="shelf-outer">
+    <button class="sarr sarr-l" onclick="sr(this,-1)">&#8592;</button>
+    <div class="shelf-track">
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DK74XMJ5.01.LZZZZZZZ.jpg" alt="The Dwarf Gold"></div><span class="cvol b-ga">Game</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DK74XMJ5" target="_blank">Buy on Amazon</a><div class="cover-name">The Dwarf Gold in the Mountain</div><div class="cover-cat">Game Book · Fantasy</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DK7PL55T.01.LZZZZZZZ.jpg" alt="The Dwarf Gold Ed.2"></div><span class="cvol b-ga">Ed. 2</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DK7PL55T" target="_blank">Buy on Amazon</a><div class="cover-name">The Dwarf Gold — Edition 2</div><div class="cover-cat">Game Book · Fantasy</div></div></div>
+    </div>
+    <button class="sarr sarr-r" onclick="sr(this,1)">&#8594;</button>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- ═══ HISTORY ═══ -->
+<section class="shelf">
+  <div class="shelf-head">
+    <div class="shelf-title">History &amp; Cross-Cultural</div>
+    <a href="https://www.amazon.com/dp/B0GJ5PBHCX" target="_blank" class="shelf-more">View on Amazon →</a>
+  </div>
+  <div class="shelf-outer">
+    <button class="sarr sarr-l" onclick="sr(this,-1)">&#8592;</button>
+    <div class="shelf-track">
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0GJ5PBHCX.01.LZZZZZZZ.jpg" alt="Japanese Samurai in Macau"></div><span class="cvol b-hi">History</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0GJ5PBHCX" target="_blank">Buy on Amazon</a><div class="cover-name">Japanese Samurai in Portuguese Macau</div><div class="cover-cat">Military History</div></div></div>
+    </div>
+    <button class="sarr sarr-r" onclick="sr(this,1)">&#8594;</button>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- ═══ PORTUGAL & CULTURE ═══ -->
+<div id="culture"></div>
+<section class="shelf">
+  <div class="shelf-head">
+    <div class="shelf-title">Portugal &amp; Gastronomy</div>
+    <a href="https://www.amazon.com/stores/Emanuel-Maia/author/B0D8C4WB49" target="_blank" class="shelf-more">All on Amazon →</a>
+  </div>
+  <div class="shelf-outer">
+    <button class="sarr sarr-l" onclick="sr(this,-1)">&#8592;</button>
+    <div class="shelf-track">
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DVBG4HG2.01.LZZZZZZZ.jpg" alt="Flavors of Portugal"></div><span class="cvol b-fo">Food</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DVBG4HG2" target="_blank">Buy on Amazon</a><div class="cover-name">Flavors of Portugal: Gastronomy</div><div class="cover-cat">Food &amp; Culture</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DVBW1LHQ.01.LZZZZZZZ.jpg" alt="Pastel de Nata"></div><span class="cvol b-fo">Recipes</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0DVBW1LHQ" target="_blank">Buy on Amazon</a><div class="cover-name">Flavors: Pastel de Nata</div><div class="cover-cat">Portuguese Recipes</div></div></div>
+    </div>
+    <button class="sarr sarr-r" onclick="sr(this,1)">&#8594;</button>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- ═══ SELF-HELP & SPIRITUALITY ═══ -->
+<section class="shelf">
+  <div class="shelf-head">
+    <div class="shelf-title">Self-Help &amp; Spirituality</div>
+    <a href="https://www.amazon.com/stores/Emanuel-Maia/author/B0D8C4WB49" target="_blank" class="shelf-more">All on Amazon →</a>
+  </div>
+  <div class="shelf-outer">
+    <button class="sarr sarr-l" onclick="sr(this,-1)">&#8592;</button>
+    <div class="shelf-track">
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0F1CQ2BM1.01.LZZZZZZZ.jpg" alt="The Art of Letting Go"></div><span class="cvol b-sp">Wabi-Sabi</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/dp/B0F1CQ2BM1" target="_blank">Buy on Amazon</a><div class="cover-name">The Art of Letting Go</div><div class="cover-cat">Wabi-Sabi · Mindfulness</div></div></div>
+      <div class="card"><div class="card-img"><img data-src="https://images-na.ssl-images-amazon.com/images/P/B0DSGYJDTT.01.LZZZZZZZ.jpg" alt="Awakening Beyond Death"></div><span class="cvol b-sp">Spirit</span><div class="cover"><a class="cover-buy" href="https://www.amazon.com/s?k=Emanuel+Maia+Awakening+Beyond+Death+Tibetan" target="_blank">Buy on Amazon</a><div class="cover-name">Awakening Beyond Death</div><div class="cover-cat">Tibetan Wisdom · Bardo</div></div></div>
+    </div>
+    <button class="sarr sarr-r" onclick="sr(this,1)">&#8594;</button>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<div class="cta">
+  <div>
+    <div class="cta-t">50+ unique titles. All available on Amazon.</div>
+    <div class="cta-s">Design · Mythology · ArtBooks · Sci-Fi · Innovation · Culture · Spirituality · Game Books. New titles releasing regularly.</div>
+  </div>
+  <div class="cta-btns">
+    <a href="https://www.amazon.com/stores/Emanuel-Maia/author/B0D8C4WB49" target="_blank" class="btn btn-red">
+      Visit Amazon Author Page →
+    </a>
+  </div>
+</div>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-logo">Emanuel<em>.</em></div>
+      <div class="foot-bio">Senior Director of Innovation &amp; Technology. Author of 50+ books spanning design, mythology, art, innovation, culture, and human creativity.</div>
+      <a href="https://www.amazon.com/stores/Emanuel-Maia/author/B0D8C4WB49" target="_blank" class="foot-amz">Amazon Author Page →</a>
+    </div>
+    <div>
+      <div class="fh">Yokai Series</div>
+      <ul class="fl">
+        <li><a href="https://www.amazon.com/dp/B0DQVCZ32C" target="_blank">Vol. I — Yokai Visions</a></li>
+        <li><a href="https://www.amazon.com/dp/B0DQX1R82P" target="_blank">Vol. II — Chronicles</a></li>
+        <li><a href="https://www.amazon.com/dp/B0DQWHWX12" target="_blank">Vol. III — Legends</a></li>
+        <li><a href="https://www.amazon.com/dp/B0DQYGB8ZV" target="_blank">Vol. IV — Realms</a></li>
+        <li><a href="https://www.amazon.com/dp/B0DR32CQBG" target="_blank">Vol. V — Dimensions</a></li>
+        <li><a href="https://www.amazon.com/dp/B0DR4F3VCW" target="_blank">Vol. VI — Echoes</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fh">Design Books</div>
+      <ul class="fl">
+        <li><a href="https://www.amazon.com/dp/B0FY73PHV1" target="_blank">The Spectrum Design</a></li>
+        <li><a href="https://www.amazon.com/dp/B0DVR9SVQV" target="_blank">Design Alchemy</a></li>
+        <li><a href="https://www.amazon.com/dp/B0GJ9BJ3FR" target="_blank">Designing Alignment</a></li>
+        <li><a href="https://www.amazon.com/dp/B0G34QTT7L" target="_blank">Shape Form Function</a></li>
+        <li><a href="https://www.amazon.com/dp/B0DVSQ92FZ" target="_blank">Metadesign</a></li>
+        <li><a href="https://www.amazon.com/dp/B0DVSBY4W3" target="_blank">Radical Product Thinking</a></li>
+        <li><a href="https://www.amazon.com/dp/B0DTQ48RM1" target="_blank">Precision in Design</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fh">Meta-Creation</div>
+      <ul class="fl">
+        <li><a href="https://www.amazon.com/s?k=Emanuel+Maia+Quantum+Design+Meta-Creation" target="_blank">Quantum Design</a></li>
+        <li><a href="https://www.amazon.com/s?k=Emanuel+Maia+Design+X+Meta-Creation" target="_blank">Design X</a></li>
+        <li><a href="https://www.amazon.com/dp/B0DVQD1CDB" target="_blank">Neural Futures</a></li>
+        <li><a href="https://www.amazon.com/dp/B0DVR8CLQD" target="_blank">BioDesign</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fh">ArtBooks &amp; More</div>
+      <ul class="fl">
+        <li><a href="https://www.amazon.com/dp/B0D97N11R1" target="_blank">Techna: City of 3099</a></li>
+        <li><a href="https://www.amazon.com/dp/B0D8FHFD7M" target="_blank">Corp 99: Nirmata</a></li>
+        <li><a href="https://www.amazon.com/dp/B0GHJLF696" target="_blank">Supramonk Space</a></li>
+        <li><a href="https://www.amazon.com/dp/B0DR5QGKWR" target="_blank">Jiangshi Chronicles</a></li>
+        <li><a href="https://www.amazon.com/dp/B0DK74XMJ5" target="_blank">The Dwarf Gold</a></li>
+        <li><a href="https://www.amazon.com/dp/B0F1CQ2BM1" target="_blank">The Art of Letting Go</a></li>
+        <li><a href="https://www.amazon.com/stores/Emanuel-Maia/author/B0D8C4WB49" target="_blank">View All 50+ Books →</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Emanuel Maia · All Rights Reserved</span>
+    <span>All books available on Amazon</span>
+  </div>
+</footer>
+
+<script>
+/* ── HERO ── */
+const slides=[...document.querySelectorAll('.hslide')];
+const dots=[...document.querySelectorAll('.hdot')];
+const fill=document.getElementById('hfill');
+let cur=0,tmr;
+function goTo(n){
+  slides[cur].classList.remove('on');
+  dots[cur].classList.remove('on');
+  cur=(n+slides.length)%slides.length;
+  slides[cur].classList.add('on');
+  dots[cur].classList.add('on');
+  fill.style.animation='none';
+  void fill.offsetWidth;
+  fill.style.animation='hprog 7s linear infinite';
+}
+function startAuto(){tmr=setInterval(()=>goTo(cur+1),7000)}
+function stopAuto(){clearInterval(tmr)}
+document.getElementById('haL').onclick=()=>{stopAuto();goTo(cur-1);startAuto()};
+document.getElementById('haR').onclick=()=>{stopAuto();goTo(cur+1);startAuto()};
+dots.forEach((d,i)=>d.onclick=()=>{stopAuto();goTo(i);startAuto()});
+startAuto();
+
+/* ── SHELF SCROLL ── */
+function sr(btn,dir){
+  const track=btn.closest('.shelf-outer').querySelector('.shelf-track');
+  track.scrollBy({left:dir*(track.clientWidth*.72),behavior:'smooth'});
+}
+
+/* ── STICKY NAV ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('solid',scrollY>60);
+},{passive:true});
+
+/* ── LAZY IMAGE LOADING (IntersectionObserver + real load) ── */
+const CDN='https://images-na.ssl-images-amazon.com/images/P/';
+const SVG_FALLBACK='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="180"><rect width="120" height="180" fill="%231e1e1e"/><text x="60" y="100" font-size="36" text-anchor="middle" fill="%23333">📖</text></svg>';
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const img=e.target;
+    const src=img.dataset.src;
+    if(!src){obs.unobserve(img);return;}
+    // Try primary CDN source
+    const probe=new Image();
+    probe.onload=()=>{
+      img.src=src;
+      img.classList.add('loaded');
+    };
+    probe.onerror=()=>{
+      // Try alternate Amazon CDN format
+      const asin=src.match(/\/P\/(\w+)\./)?.[1];
+      if(asin){
+        const alt=new Image();
+        alt.onload=()=>{
+          img.src=`${CDN}${asin}.01._SX522_.jpg`;
+          img.classList.add('loaded');
+        };
+        alt.onerror=()=>{
+          img.src=SVG_FALLBACK;
+          img.classList.add('loaded');
+        };
+        alt.src=`${CDN}${asin}.01._SX522_.jpg`;
+      } else {
+        img.src=SVG_FALLBACK;
+        img.classList.add('loaded');
+      }
+    };
+    probe.src=src;
+    obs.unobserve(img);
+  });
+},{rootMargin:'300px 0px'});
+
+document.querySelectorAll('.card-img img[data-src]').forEach(img=>obs.observe(img));
+
+/* ── HERO bg images (eager) ── */
+document.querySelectorAll('.hbg,.hcover').forEach(img=>{
+  img.addEventListener('error',()=>{
+    if(img.classList.contains('hcover'))img.style.display='none';
+  });
+});
+</script>
+</body>
+</html>
